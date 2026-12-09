@@ -28,6 +28,28 @@ Trabajo Práctico 2 – Desarrollo Frontend II (UADE) · Bertolo, Rocío · Góm
 - **Mi lista**: marcar películas y series como *Por ver*, pasarlas a *Vistas* o quitarlas. *Por ver* va sobre el mostrador (con animación de ranura al marcar "¡Ya la vi!") y *Vistas* como recibo de caja.
 - Validaciones, mensajes de carga, éxito y error, control de duplicados y diseño adaptable a celular.
 
+## Mejoras para el final (después de la entrega del TP2)
+
+1. **Decoración de Navidad**: en diciembre la app se decora sola: guirnalda pixel con luces que titilan, gorros de
+   Papá Noel en el logo y los carteles, fila *Para esta Navidad* (películas navideñas de TMDB) y saludo en el pie.
+   Para verla fuera de diciembre: agregar `?navidad=si` a la dirección.
+2. **Clima**: panel con el clima actual ([Open-Meteo](https://open-meteo.com/), sin clave). Muestra sol o luna según la hora,
+   nubes, lluvia o nieve animadas, y recomienda una fila de películas para ese clima. Usa Buenos Aires o, con
+   *Usar mi ubicación*, la ubicación real. Se actualiza cada 15 minutos.
+   Para probar cada clima: `?clima=tormenta` (o `lluvia`, `nieve`, `nublado`...) y `&hora=noche`.
+3. **¿Cómo te sentís hoy?**: seis estados de ánimo; al elegir uno aparece una fila de películas de los géneros que
+   le corresponden. La elección se recuerda en el navegador.
+4. **Pantalla completa**: la página aprovecha monitores grandes (hasta 1900 px, márgenes con `clamp()` y 4 columnas
+   desde 1400 px), en lugar de quedar angosta en el centro.
+5. **Flechas en las filas**: en compu, cada fila de películas tiene flechas a los costados para moverla (aparecen solo
+   si hay más títulos para ese lado) y ya no se ve la barra de desplazamiento. En celular se sigue deslizando con el dedo.
+6. **Selector de estilo**: tres paletas de colores (Synthwave, Arcade y Atardecer) que se guardan en el navegador.
+7. **Carga más liviana**: el código se divide en partes (Firebase y React por separado) para que el navegador no
+   descargue un solo archivo de 720 KB.
+
+Lo que se guarda en el navegador (`localStorage`: estilo y ánimo) es una preferencia de ese dispositivo; lo que se
+guarda en Firestore (catálogo y listas) queda en la cuenta y se ve desde cualquier lugar.
+
 ## Tecnologías
 
 - [React](https://react.dev/) + [Vite](https://vite.dev/)
@@ -38,6 +60,7 @@ Trabajo Práctico 2 – Desarrollo Frontend II (UADE) · Bertolo, Rocío · Góm
 - [Mapa Cultural – Salas de cine](https://datos.cultura.gob.ar/dataset/37305de4-3cce-4d4b-9d9a-fec3ca61d09f) (datos abiertos del
   Ministerio de Cultura de la Nación): 316 salas con ubicación. El archivo original está en `biblioteca-series/datos/`
   y la versión que usa la app en `src/data/cines.json`.
+- [Open-Meteo](https://open-meteo.com/) (clima actual, sin clave)
 - [Pixelarticons](https://pixelarticons.com/) (íconos)
 - Publicado en [Vercel](https://vercel.com/)
 
@@ -57,8 +80,15 @@ biblioteca-series/
     │   ├── series.js        # Catálogo compartido del club (colección "series")
     │   ├── miLista.js       # Lista personal (usuarios/{uid}/miLista)
     │   ├── tmdb.js          # Estrenos, búsquedas y plataformas (pide a /api/tmdb)
-    │   └── omdb.js          # Datos de IMDb (pide a /api/omdb)
+    │   ├── omdb.js          # Datos de IMDb (pide a /api/omdb)
+    │   ├── clima.js         # Clima actual (Open-Meteo) y géneros para cada clima
+    │   └── animo.js         # Estados de ánimo y sus géneros
     └── components/          # Interfaz (formulario, tarjetas, inicio, mensajes...)
+        ├── Carrusel.jsx     # Fila deslizable con flechas
+        ├── Clima.jsx        # Panel del clima
+        ├── Animo.jsx        # "¿Cómo te sentís hoy?"
+        ├── Navidad.jsx      # Decoración de diciembre
+        └── Estilos.jsx      # Selector de estilo
 ```
 
 ## Datos guardados en Firestore
