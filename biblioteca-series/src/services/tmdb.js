@@ -1,3 +1,5 @@
+import { CLIMAS } from "./clima";
+import { ANIMOS } from "./animo";
 // Conexión con TMDB (The Movie Database): estrenos, tendencias, mejor puntuadas
 // y plataformas donde ver cada título en Argentina.
 // Documentación: https://developer.themoviedb.org/
@@ -133,6 +135,40 @@ export const LISTAS_TMDB = {
       );
     }),
 };
+
+// Una fila de películas recomendadas por cada tipo de clima
+for (const [tipo, { generos: ids }] of Object.entries(CLIMAS)) {
+  LISTAS_TMDB[`clima-${tipo}`] = () =>
+    recordar(`clima-${tipo}`, async () => {
+      const [nombres, datos] = await Promise.all([
+        generos(),
+        pedir("/discover/movie", { with_genres: ids, sort_by: "popularity.desc", "vote_count.gte": 200, include_adult: "false" }),
+      ]);
+      return datos.results.map((r) => normalizar(r, nombres, "movie")).filter((x) => x.poster).slice(0, 16);
+    });
+}
+
+// Una fila de películas por cada estado de ánimo
+for (const [id, { generos: ids }] of Object.entries(ANIMOS)) {
+  LISTAS_TMDB[`animo-${id}`] = () =>
+    recordar(`animo-${id}`, async () => {
+      const [nombres, datos] = await Promise.all([
+        generos(),
+        pedir("/discover/movie", { with_genres: ids, sort_by: "popularity.desc", "vote_count.gte": 300, include_adult: "false" }),
+      ]);
+      return datos.results.map((r) => normalizar(r, nombres, "movie")).filter((x) => x.poster).slice(0, 16);
+    });
+}
+
+// Películas navideñas: las que TMDB marca con la etiqueta "christmas" (207317), las más conocidas primero
+LISTAS_TMDB.navidad = () =>
+  recordar("navidad", async () => {
+    const [nombres, datos] = await Promise.all([
+      generos(),
+      pedir("/discover/movie", { with_keywords: "207317", sort_by: "popularity.desc", "vote_count.gte": 500, include_adult: "false" }),
+    ]);
+    return datos.results.map((r) => normalizar(r, nombres, "movie")).filter((x) => x.poster).slice(0, 16);
+  });
 
 // Plataformas de Argentina → nombres que usa la app
 const PLATAFORMAS_TMDB = [

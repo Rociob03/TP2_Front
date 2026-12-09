@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { Save, Login, Close } from "pixelarticons/react";
 
 // Aviso para invitados: antes de guardar, se los invita a crear su cuenta

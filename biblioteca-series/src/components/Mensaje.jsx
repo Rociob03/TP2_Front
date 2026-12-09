@@ -1,3 +1,4 @@
+import React from "react";
 import { Check, WarningDiamond, Close } from "pixelarticons/react";
 
 export default function Mensaje({ mensaje, onCerrar }) {

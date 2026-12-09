@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Shuffle, Play, Reload, Close, ChevronDown } from "pixelarticons/react";
 import TapaBoton from "./TapaBoton";
 

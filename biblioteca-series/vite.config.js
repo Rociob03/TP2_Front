@@ -28,4 +28,16 @@ function funcionesLocales(env) {
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), funcionesLocales(loadEnv(mode, process.cwd(), ""))],
+  // Divide el código en partes para que el navegador no baje un solo archivo enorme:
+  // Firebase y React quedan aparte (cambian poco y el navegador los guarda en caché).
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          firebase: ["firebase/app", "firebase/auth", "firebase/firestore"],
+          react: ["react", "react-dom"],
+        },
+      },
+    },
+  },
 }));

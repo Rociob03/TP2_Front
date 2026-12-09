@@ -1,3 +1,4 @@
+import React from "react";
 import SerieCard from "./SerieCard";
 
 export default function SerieList({ series, uid, idsEnLista, onAgregar, onEliminar, onAbrirFicha, onQuitarDeLista }) {

@@ -1,3 +1,4 @@
+import React from "react";
 // Ticket que "se imprime" al guardar una serie para ver (metáfora del videoclub)
 export default function TicketAnimado({ ticket }) {
   if (!ticket) return null;

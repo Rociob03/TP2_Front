@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Search, Close } from "pixelarticons/react";
 import { buscarPersonas, filmografia } from "../services/tmdb";
 import PosterTmdb from "./PosterTmdb";
+import Carrusel from "./Carrusel";
 
 // Buscador de películas y series por actor o actriz (TMDB)
 export default function BuscarPorActor({ enMiLista, onGuardarTmdb, onAbrirFicha, onQuitarDeLista }) {
@@ -128,7 +129,7 @@ export default function BuscarPorActor({ enMiLista, onGuardarTmdb, onAbrirFicha,
             <p className="vacio">No encontramos películas ni series con póster para esta persona.</p>
           ) : (
             titulos && (
-              <ul className="carrusel">
+              <Carrusel>
                 {titulos.map((item) => (
                   <PosterTmdb
                     key={`${item.tipo}-${item.tmdbId}`}
@@ -140,7 +141,7 @@ export default function BuscarPorActor({ enMiLista, onGuardarTmdb, onAbrirFicha,
                     onQuitarDeLista={onQuitarDeLista}
                   />
                 ))}
-              </ul>
+              </Carrusel>
             )
           )}
         </div>

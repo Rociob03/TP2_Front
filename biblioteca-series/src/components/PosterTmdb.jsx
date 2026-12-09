@@ -1,3 +1,4 @@
+import React from "react";
 import { Play } from "pixelarticons/react";
 import TapaBoton from "./TapaBoton";
 import BotonLista from "./BotonLista";

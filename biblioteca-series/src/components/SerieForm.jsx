@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Plus, Search, Close } from "pixelarticons/react";
 import { obtenerDetalle } from "../services/omdb";
 import { buscarTitulosTmdb, datosParaGuardar, SIN_CONFIRMAR } from "../services/tmdb";

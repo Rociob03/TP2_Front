@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 // Póster de IMDb. Si no hay (o la imagen falla):
 // - con generica=true muestra una carátula VHS armada con el título

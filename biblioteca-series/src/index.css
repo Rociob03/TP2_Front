@@ -10,14 +10,14 @@
 * { box-sizing: border-box; }
 body {
   margin: 0; color: var(--texto); background: var(--fondo);
-  background-image: radial-gradient(ellipse at 80% -10%, rgba(31,58,147,.45), transparent 55%),
-                    radial-gradient(ellipse at -10% 110%, rgba(230,57,70,.25), transparent 50%);
+  background-image: radial-gradient(ellipse at 80% -10%, var(--brillo-a, rgba(31,58,147,.45)), transparent 55%),
+                    radial-gradient(ellipse at -10% 110%, var(--brillo-b, rgba(230,57,70,.25)), transparent 50%);
   background-attachment: fixed;
   font-family: "DM Sans", system-ui, sans-serif; line-height: 1.45;
 }
 body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 20;
   background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
-.app { max-width: 1100px; margin: 0 auto; padding: 16px 16px 56px; }
+.app { max-width: 1900px; margin: 0 auto; padding: 16px clamp(16px, 4vw, 72px) 56px; }
 h1, h2, h3 { font-family: "Bungee", sans-serif; font-weight: 400; margin: 0; }
 h3 { font-size: 1.1rem; line-height: 1.2; }
 .titulo { font-size: 1.25rem; margin-bottom: 14px; }
@@ -78,7 +78,7 @@ input, select { font: 500 1rem "DM Sans", sans-serif; min-height: 44px; padding:
 .vacio { text-align: center; padding: 24px 0; font-family: "Space Mono", monospace; }
 
 @media (min-width: 640px) {
-  .app { padding: 32px 24px 64px; }
+  .app { padding: 32px clamp(16px, 4vw, 72px) 64px; }
   header { flex-direction: row; justify-content: space-between; align-items: center; }
   .logo { font-size: 2rem; }
   .estante { grid-template-columns: repeat(2, 1fr); }
@@ -732,3 +732,98 @@ button.sticker.sin-confirmar:hover { background: var(--amarillo); color: var(--t
   .osd-derecha { right: 12px; top: 12px; gap: 8px; }
   .osd-fecha { left: 12px; bottom: 12px; }
 }
+
+/* ===== Panel del clima (a la izquierda de la portada) ===== */
+.portada-clima { display: grid; gap: 16px; margin: 20px 0 8px; }
+.portada-clima .portada { margin: 0; }
+@media (min-width: 900px) { .portada-clima.con-clima { grid-template-columns: clamp(290px, 22vw, 380px) 1fr; } }
+.clima-panel { position: relative; overflow: hidden; display: flex; flex-direction: column; border: var(--borde); border-radius: var(--radio); box-shadow: 6px 6px 0 var(--cian), inset 0 0 70px rgba(0,0,0,.6); }
+.clima-panel.dia { background: linear-gradient(180deg, #1b2a6b, #6a1b6f); }
+.clima-panel.noche { background: linear-gradient(180deg, #05060f, #1b0b3a); }
+.clima-panel.dia.t-nublado, .clima-panel.dia.t-lluvia, .clima-panel.dia.t-tormenta, .clima-panel.dia.t-nieve { background: linear-gradient(180deg, #2a3050, #4a2f6a); }
+.clima-cielo { position: relative; flex: 0 0 210px; overflow: hidden; border-bottom: 3px solid var(--cian); }
+.clima-sol, .clima-luna { position: absolute; top: 28px; left: 50%; width: 112px; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; }
+.clima-sol { background: linear-gradient(180deg, var(--amarillo), #FF8A5C 50%, var(--rojo));
+  -webkit-mask-image: linear-gradient(180deg, #000 0 52%, transparent 52% 56%, #000 56% 64%, transparent 64% 69%, #000 69% 76%, transparent 76% 82%, #000 82% 88%, transparent 88% 94%, #000 94%);
+          mask-image: linear-gradient(180deg, #000 0 52%, transparent 52% 56%, #000 56% 64%, transparent 64% 69%, #000 69% 76%, transparent 76% 82%, #000 82% 88%, transparent 88% 94%, #000 94%);
+  animation: latido 4s ease-in-out infinite; }
+.clima-luna { box-shadow: inset -26px 8px 0 0 var(--texto); filter: drop-shadow(0 0 14px rgba(244,235,217,.55)); animation: latido 5s ease-in-out infinite; }
+@keyframes latido { 50% { transform: translateX(-50%) scale(1.06); } }
+.t-lluvia .clima-sol, .t-tormenta .clima-sol, .t-nieve .clima-sol { opacity: .55; }
+.clima-cielo span { position: absolute; left: var(--x); animation-delay: var(--d); }
+.nube { top: calc(var(--y) * .6 + 12%); left: -45%; width: 96px; height: 40px; background: #c9ccf2; opacity: .85;
+  clip-path: polygon(0 60%, 10% 60%, 10% 40%, 25% 40%, 25% 20%, 50% 20%, 50% 0, 75% 0, 75% 25%, 90% 25%, 90% 50%, 100% 50%, 100% 100%, 0 100%);
+  animation: pasar 18s linear infinite; }
+.t-lluvia .nube, .t-tormenta .nube { background: #7a7fa8; }
+@keyframes pasar { to { left: 110%; } }
+.gota { top: -10%; width: 3px; height: 12px; background: var(--cian); animation: caer .8s linear infinite; }
+.copo { top: -5%; width: 5px; height: 5px; background: #fff; animation: caer 4.5s linear infinite; }
+@keyframes caer { to { top: 105%; } }
+.estrella { top: var(--y); width: 4px; height: 4px; background: #fff; animation: titilar 2s steps(2) infinite; }
+@keyframes titilar { 50% { opacity: .2; } }
+.t-tormenta .clima-cielo { animation: relampago 8s ease-in-out infinite; }
+@keyframes relampago { 90%, 100% { background: transparent; } 95% { background: rgba(190,200,255,.2); } }
+.clima-datos { display: grid; gap: 8px; align-content: start; justify-items: start; padding: 16px; }
+.clima-temp { margin: 0; font: clamp(2rem, 6vw, 2.6rem) "Press Start 2P", monospace; color: var(--amarillo); filter: drop-shadow(3px 3px 0 var(--azul)); }
+.clima-datos .etiqueta { letter-spacing: .12em; text-transform: uppercase; }
+.clima-frase { margin: 4px 0 0; padding: 8px 10px; font-weight: 700; background: rgba(5,6,15,.65); border: 2px solid var(--cian); border-radius: var(--radio); }
+.clima-fuente { color: var(--texto); font-size: .75rem; opacity: .8; }
+@media (max-width: 899px) { .clima-cielo { flex-basis: 180px; } }
+
+/* ===== Navidad (diciembre) ===== */
+/* Guirnalda de pino hecha con escalones de color (estilo pixel) que se repite cada 48 px */
+:root { --pino: #1E7A45; --pino-claro: #2FBF71;
+  --guirnalda:
+    linear-gradient(var(--pino-claro), var(--pino-claro)) 0 0 / 100% 3px repeat-x,
+    linear-gradient(var(--pino), var(--pino)) 0 3px / 100% 5px repeat-x,
+    linear-gradient(90deg, transparent 6px, var(--pino) 6px 42px, transparent 42px) 0 8px / 48px 4px repeat-x,
+    linear-gradient(90deg, transparent 12px, var(--pino) 12px 36px, transparent 36px) 0 12px / 48px 4px repeat-x,
+    linear-gradient(90deg, transparent 18px, var(--pino) 18px 30px, transparent 30px) 0 16px / 48px 4px repeat-x; }
+.luces { position: absolute; top: 0; left: 0; right: 0; z-index: 40; height: 32px; padding-left: 19px; display: flex; overflow: hidden; pointer-events: none; background: var(--guirnalda); }
+.luces i { flex: none; width: 10px; height: 10px; margin: 17px 38px 0 0; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); animation: luz 1.6s steps(2) infinite; animation-delay: calc(var(--n) * -.4s); }
+.luces i:nth-child(4n+1) { --c: var(--rojo); } .luces i:nth-child(4n+2) { --c: var(--amarillo); }
+.luces i:nth-child(4n+3) { --c: #fff; } .luces i:nth-child(4n) { --c: var(--cian); }
+@keyframes luz { 50% { opacity: .35; } }
+.app.navidad > header { margin-top: 36px; }
+.app.navidad .gondola-estante::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 20px; background: var(--guirnalda); pointer-events: none; z-index: 3; }
+.logo.navidad { position: relative; margin-top: 18px; white-space: nowrap; }
+.gorro { position: absolute; top: -28px; right: -12px; width: 52px; height: 42px; transform: rotate(12deg);
+  background: radial-gradient(circle at 90% 12%, #fff 0 7px, transparent 8px); }
+.gorro::before { content: ""; position: absolute; inset: 8px 4px 8px 0; background: var(--rojo);
+  clip-path: polygon(0 100%, 0 70%, 20% 45%, 45% 28%, 75% 22%, 82% 40%, 100% 100%); }
+.gorro::after { content: ""; position: absolute; left: -3px; right: 0; bottom: 0; height: 12px; background: #fff; border: 2px solid var(--tinta); border-radius: 3px; }
+.cartel-colgante .gorro { top: -27px; right: -16px; width: 44px; height: 36px; }
+.clima-datos .etiqueta { overflow-wrap: anywhere; }
+
+/* ===== Estados de ánimo y estilos de la página ===== */
+.animo { margin: 8px 0 24px; }
+.animo-botones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.selector-estilo { display: flex; align-items: center; gap: 8px; }
+.estilo-opcion { display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0; cursor: pointer; background: var(--panel); border: 2px solid var(--texto); border-radius: var(--radio); }
+.estilo-opcion[aria-pressed="true"] { border-color: var(--amarillo); box-shadow: 3px 3px 0 var(--amarillo); }
+.animo-frase { margin-top: 12px; }
+.animo-boton[aria-pressed="true"] { background: var(--azul); box-shadow: 4px 4px 0 var(--amarillo); }
+.estilo-punto { width: 16px; height: 16px; border: 2px solid var(--texto); background: linear-gradient(135deg, var(--c1) 50%, var(--c2) 50%); }
+/* Cada estilo cambia solo los colores de acento; el fondo sigue oscuro para que el texto se lea siempre */
+:root[data-estilo="arcade"] { --azul: #0F5132; --amarillo: #B6F13B; --rojo: #FF6B35; --cian: #3DDC84; --rosa: #FFB703; --rojo-texto: #FFA37A; --brillo-a: rgba(15,81,50,.5); --brillo-b: rgba(255,107,53,.2); }
+:root[data-estilo="atardecer"] { --azul: #6A2C91; --amarillo: #FFB347; --rojo: #E63946; --cian: #FF9AA2; --rosa: #FF5E8A; --rojo-texto: #FF8A93; --brillo-a: rgba(106,44,145,.5); --brillo-b: rgba(255,94,138,.22); }
+@media (min-width: 1400px) { .estante { grid-template-columns: repeat(4, 1fr); } }
+
+/* ===== Flechas de los carruseles ===== */
+/* Las flechas flotan a los costados de la fila y aparecen solo si hay más títulos para ese lado */
+.carrusel-marco { position: relative; }
+.carrusel-flecha { position: absolute; top: 50%; z-index: 5; transform: translateY(-50%); display: grid; place-items: center;
+  width: 54px; height: 54px; padding: 0; cursor: pointer; color: var(--tinta); background: var(--amarillo);
+  border: 3px solid var(--tinta); border-radius: var(--radio); box-shadow: 4px 4px 0 var(--tinta); transition: transform var(--t), box-shadow var(--t); }
+.carrusel-flecha svg { width: 36px; height: 36px; }
+.carrusel-flecha.izq { left: -6px; } .carrusel-flecha.der { right: -6px; }
+.carrusel-flecha:hover { transform: translateY(calc(-50% - 2px)); box-shadow: 6px 6px 0 var(--tinta); }
+.carrusel-flecha:active { transform: translateY(calc(-50% + 2px)); box-shadow: 1px 1px 0 var(--tinta); }
+.carrusel-flecha:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+/* Con mouse: se ocultan la barra de abajo y se usan las flechas */
+@media (hover: hover) and (pointer: fine) {
+  .carrusel-marco .carrusel { scrollbar-width: none; }
+  .carrusel-marco .carrusel::-webkit-scrollbar { display: none; }
+}
+/* En pantallas táctiles se desliza con el dedo, así que las flechas no hacen falta */
+@media (hover: none) { .carrusel-flecha { display: none; } }

@@ -1,3 +1,4 @@
+import React from "react";
 import { Heart } from "pixelarticons/react";
 
 // Botón de favorita (con un "latido" al marcarla)

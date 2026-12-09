@@ -1,3 +1,4 @@
+import React from "react";
 import { Trash, Play } from "pixelarticons/react";
 import { PLATAFORMAS } from "./SerieForm";
 import TapaBoton from "./TapaBoton";

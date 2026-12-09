@@ -1,3 +1,4 @@
+import React from "react";
 import Tapa from "./Tapa";
 
 // Póster que se puede tocar para abrir la ficha (descripción, tráiler, dónde verla)

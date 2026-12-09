@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Search, Close } from "pixelarticons/react";
 import SerieList from "./SerieList";
 

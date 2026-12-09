@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { Search, User, Globe } from "pixelarticons/react";
 import SerieForm from "./SerieForm";
 import BuscarPorActor from "./BuscarPorActor";

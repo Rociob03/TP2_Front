@@ -1,5 +1,5 @@
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "./firebase";
 
@@ -23,6 +23,8 @@ import {
   sumarAMiLista,
 } from "./services/miLista";
 import { textoEstrellas } from "./components/Estrellas";
+import { esNavidad, GorroNavidad, Luces } from "./components/Navidad";
+import { SelectorEstilo } from "./components/Estilos";
 
 import AgregarTitulo from "./components/AgregarTitulo";
 import BibliotecaFiltrada from "./components/BibliotecaFiltrada";
@@ -606,9 +608,13 @@ export default function App() {
     );
 
   return (
-    <div className="app">
+    <div className={`app${esNavidad() ? " navidad" : ""}`}>
+      {esNavidad() && <><Luces cantidad={40} /></>}
       <header>
-        <h1 className="logo">REEL CLUB</h1>
+        <h1 className={`logo${esNavidad() ? " navidad" : ""}`}>
+          REEL CLUB
+          {esNavidad() && <GorroNavidad />}
+        </h1>
 
         {perfil && (
           <nav>
@@ -653,12 +659,15 @@ export default function App() {
               Guardar mi lista
             </button>
           )}
+          <SelectorEstilo />
           <button className="btn" onClick={cerrarSesion}>
             <Logout className="icono" />
             Cerrar sesión
           </button>
         </div>
       )}
+
+      {!perfil && <div className="sesion"><SelectorEstilo /></div>}
 
       <Mensaje
         mensaje={mensaje}

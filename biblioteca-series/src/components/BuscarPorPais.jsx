@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { paises, porPais } from "../services/tmdb";
 import PosterTmdb from "./PosterTmdb";
+import Carrusel from "./Carrusel";
 
 // Accesos rápidos a los países más buscados
 const RAPIDOS = [
@@ -103,7 +104,7 @@ export default function BuscarPorPais({ enMiLista, onGuardarTmdb, onAbrirFicha, 
           ) : titulos.length === 0 && !error ? (
             <p className="vacio">No encontramos {tipo === "series" ? "series" : "películas"} de este país.</p>
           ) : (
-            <ul className="carrusel">
+            <Carrusel>
               {titulos.map((item) => (
                 <PosterTmdb
                   key={`${item.tipo}-${item.tmdbId}`}
@@ -122,7 +123,7 @@ export default function BuscarPorPais({ enMiLista, onGuardarTmdb, onAbrirFicha, 
                   </button>
                 </li>
               )}
-            </ul>
+            </Carrusel>
           )}
         </div>
       )}

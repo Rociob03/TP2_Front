@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { MapPin } from "pixelarticons/react";
 
 // Datos abiertos: "Mapa Cultural – Salas de cine", Ministerio de Cultura de la Nación (SInCA / INCAA).

@@ -1,3 +1,6 @@
+import React from "react";
+import { esNavidad } from "./Navidad";
+
 // Pie de página: integrantes, materia y fuentes de datos (TMDB pide mostrar su logo y aclaración)
 const INTEGRANTES = ["Yeimmy Gómez", "Rocío Bertolo"];
 const LOGO_TMDB =
@@ -9,6 +12,7 @@ export default function Pie() {
       <div className="pie-marca">
         <p className="pie-logo">REEL CLUB</p>
         <p className="etiqueta">Tu videoclub de películas y series</p>
+        {esNavidad() && <p className="etiqueta">Felices fiestas de parte de Reel Club</p>}
         <p className="pie-equipo">
           Hecho por {INTEGRANTES.join(" y ")} · Desarrollo Frontend II · UADE · 2026
         </p>

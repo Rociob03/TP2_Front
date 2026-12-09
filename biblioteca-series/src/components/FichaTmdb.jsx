@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Close } from "pixelarticons/react";
 import BotonLista from "./BotonLista";
 import { obtenerTrailer, proveedoresAR } from "../services/tmdb";

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 // "4.5" → "4½"
 export const textoEstrellas = (n) =>

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { esNavidad, GorroNavidad } from "./Navidad";
+import React, { useState } from "react";
 import { Check, Trash, Clock, Eye } from "pixelarticons/react";
 import TapaBoton from "./TapaBoton";
 import Estrellas from "./Estrellas";
@@ -71,6 +72,7 @@ export default function MiLista({ items, onVista, onQuitar, onCalificar, onFavor
       <section className="panel mostrador">
         <div className="mostrador-cabecera">
           <div className="cartel-colgante c2 cartel-neon">
+            {esNavidad() && <GorroNavidad />}
             <h2 className="titulo">Por ver <span className="cartel-cuenta">{porVer.length}</span></h2>
           </div>
           <p className="etiqueta mostrador-cartel">Sobre el mostrador</p>

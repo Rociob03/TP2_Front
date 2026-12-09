@@ -1,3 +1,4 @@
+import React from "react";
 import { Bookmark, Check, Close } from "pixelarticons/react";
 
 // Botón "Guardar para ver" que funciona como interruptor:

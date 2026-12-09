@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Play } from "pixelarticons/react";
 import TapaBoton from "./TapaBoton";
 import BotonLista from "./BotonLista";
@@ -6,7 +6,14 @@ import { LISTAS_TMDB } from "../services/tmdb";
 import { nombreTipo } from "../utils/tipo";
 import StickerPlataforma from "./StickerPlataforma";
 import PosterTmdb from "./PosterTmdb";
+import Carrusel from "./Carrusel";
+import { useClima, PanelClima } from "./Clima";
+import { esNavidad, GorroNavidad } from "./Navidad";
+import Animo from "./Animo";
+import { ANIMOS } from "../services/animo";
 import { PLATAFORMAS } from "./SerieForm";
+
+const CLAVE_ANIMO = "reelclub-animo";
 
 function Poster({ serie, enMiLista, onAgregar, onAbrirFichaSerie, onQuitarDeLista }) {
   const v = Math.max(0, PLATAFORMAS.indexOf(serie.plataforma)) % 4;
@@ -45,14 +52,15 @@ function Fila({ titulo, tono = 0, items, idsEnLista, onAgregar, onAbrirFichaSeri
   return (
     <section className="fila gondola">
       <div className={`cartel-colgante cartel-neon c${tono}`}>
+        {esNavidad() && <GorroNavidad />}
         <h2 className="titulo">{titulo}</h2>
       </div>
       <div className="gondola-estante">
-        <ul className="carrusel">
+        <Carrusel>
           {items.map((s) => (
             <Poster key={s.id} serie={s} enMiLista={idsEnLista.has(s.id)} onAgregar={onAgregar} onAbrirFichaSerie={onAbrirFichaSerie} onQuitarDeLista={onQuitarDeLista} />
           ))}
-        </ul>
+        </Carrusel>
       </div>
     </section>
   );
@@ -93,6 +101,7 @@ function FilaTmdb({ titulo, tono, lista, enMiLista, onGuardarTmdb, onAbrirFicha,
   return (
     <section className="fila gondola">
       <div className={`cartel-colgante cartel-neon c${tono}`}>
+        {esNavidad() && <GorroNavidad />}
         <h2 className="titulo">{titulo}</h2>
       </div>
       <div className="gondola-estante">
@@ -104,7 +113,7 @@ function FilaTmdb({ titulo, tono, lista, enMiLista, onGuardarTmdb, onAbrirFicha,
         ) : items === null ? (
           <EstanteCargando />
         ) : (
-          <ul className="carrusel">
+          <Carrusel>
             {items.map((item) => (
               <PosterTmdb
                 key={`${item.tipo}-${item.tmdbId}`}
@@ -116,7 +125,7 @@ function FilaTmdb({ titulo, tono, lista, enMiLista, onGuardarTmdb, onAbrirFicha,
                 onQuitarDeLista={onQuitarDeLista}
               />
             ))}
-          </ul>
+          </Carrusel>
         )}
       </div>
     </section>
@@ -165,7 +174,7 @@ function Portada() {
       <div className="portada-texto">
         <p className="etiqueta">Películas · Series · Clásicos</p>
         <h2 className="glitch">BIENVENIDOS</h2>
-        <p className="etiqueta">Tu próxima historia empieza acá</p>
+        <p className="etiqueta">{esNavidad() ? "Felices fiestas en Reel Club" : "Tu próxima historia empieza acá"}</p>
         <a className="flecha" href="#filas" aria-label="Ver los títulos" />
       </div>
     </section>
@@ -200,10 +209,39 @@ export default function Home({ series, miLista, idsEnLista, onAgregar, onIrABibl
 
   const tmdb = { enMiLista: enMiListaTmdb, onGuardarTmdb, onAbrirFicha, onQuitarDeLista };
 
+  const datosClima = useClima();
+  // El ánimo elegido se recuerda en el navegador (localStorage), igual que el estilo.
+  // Es una preferencia de este dispositivo, por eso no va a Firestore.
+  const [animo, setAnimo] = useState(() => {
+    try {
+      const guardado = localStorage.getItem(CLAVE_ANIMO);
+      return Object.hasOwn(ANIMOS, guardado ?? "") ? guardado : null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      if (animo) localStorage.setItem(CLAVE_ANIMO, animo);
+      else localStorage.removeItem(CLAVE_ANIMO);
+    } catch { /* sin almacenamiento: solo dura esta visita */ }
+  }, [animo]);
+  const tipoClima = datosClima.clima?.tipo;
+
   return (
     <>
-      <Portada />
+      <div className={`portada-clima${datosClima.clima ? " con-clima" : ""}`}>
+        {datosClima.clima && <PanelClima {...datosClima} />}
+        <Portada />
+      </div>
       <div id="filas">
+        <Animo animo={animo} onElegir={setAnimo} />
+        {animo && <FilaTmdb key={animo} titulo={`Para tu ánimo: ${ANIMOS[animo].nombre}`} tono={0} lista={`animo-${animo}`} {...tmdb} />}
+        {esNavidad() && <FilaTmdb titulo="Para esta Navidad" tono={2} lista="navidad" {...tmdb} />}
+        {tipoClima && (
+          <FilaTmdb key={tipoClima} titulo="Para este clima" tono={1} lista={`clima-${tipoClima}`} {...tmdb} />
+        )}
 
         {/* Datos reales de TMDB */}
         <FilaTmdb titulo="Estrenos" tono={0} lista="estrenos" {...tmdb} />
